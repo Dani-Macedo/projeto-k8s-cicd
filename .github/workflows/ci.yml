@@ -1,0 +1,24 @@
+name: Pipeline CI/CD - Kubernetes
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-test-validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Checkout do Codigo
+        uses: actions/checkout@v4
+
+      - name: 2. Validar Sintaxe da Aplicacao Python
+        run: python3 -m py_compile app/app.py
+
+      - name: 3. Build da Imagem Docker
+        run: docker build -t api-k8s:1.0 ./app
+
+      - name: 4. Configurar kubectl e Validar Manifestos YAML
+        uses: azure/setup-kubectl@v4
+      - name: Dry-Run Kubernetes
+        run: kubectl apply --dry-run=client -f k8s/app.yaml
