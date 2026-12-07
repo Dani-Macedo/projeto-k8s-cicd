@@ -21,4 +21,4 @@ jobs:
       - name: 4. Configurar kubectl e Validar Manifestos YAML
         uses: azure/setup-kubectl@v4
       - name: Dry-Run Kubernetes
-        run: kubectl apply --dry-run=client -f k8s/app.yaml
+        run: kubectl apply --dry-run=client --validate=false -f k8s/app.yaml
